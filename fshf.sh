@@ -7,6 +7,8 @@ set -e
 : "${FSHF_MARGIN:=30%,20%}"
 : "${FSHF_PADDING:=2}"
 : "${FSHF_BG:=#222222}"
+: "${FSHF_SSH:=ssh}"
+export FSHF_SSH
 
 SSH_CONFIG="$HOME/.ssh/config"
 readarray -t includes < <(sed -rn 's/^Include (.*)$/\1/p' "$SSH_CONFIG")
@@ -80,7 +82,7 @@ ENTRIES=$(
 
 	fi
 	for host in "${HOSTS[@]}"; do
-		vars=$(ssh -G "$host" | grep -E "^(${ENTRY_REQUIRED_SSH_VARS// /|}) " | tr ' ' =)
+		vars=$("$FSHF_SSH" -G "$host" | grep -E "^(${ENTRY_REQUIRED_SSH_VARS// /|}) " | tr ' ' =)
 		format_remote_host_entry "$vars"
 	done
 )
@@ -114,14 +116,14 @@ N=$(
 			IFS=: read -r M ARG <<< "$E"; \
 			echo -n "$(tput setaf 4)$(tput sgr0) "; \
 			if [ "$M" = R ]; then \
-				if ssh -TG "$ARG" | grep -qE "^remotecommand " || [ -z "$FSHF_REMOTE_CMD" ]; then \
-					echo ssh $ARG; \
+				if "$FSHF_SSH" -TG "$ARG" | grep -qE "^remotecommand " || [ -z "$FSHF_REMOTE_CMD" ]; then \
+					echo "$FSHF_SSH" $ARG; \
 				else \
-					echo ssh $ARG -t "'\''$FSHF_REMOTE_CMD'\''"; \
+					echo "$FSHF_SSH" $ARG -t "'\''$FSHF_REMOTE_CMD'\''"; \
 				fi; \
 				echo; \
 				tput setaf 8; \
-				ssh -TG "$ARG" | grep -E "^(user|hostname|port|forwardx11|requesttty|remotecommand|proxyjump) "; \
+				"$FSHF_SSH" -TG "$ARG" | grep -E "^(user|hostname|port|forwardx11|requesttty|remotecommand|proxyjump) "; \
 			else \
 				echo "$ARG"; \
 				echo; \
@@ -140,12 +142,12 @@ ENTRY=$(sed -n $((N + 1))p <<< "$ENTRIES" | cut -f 1 -d " ")
 IFS=: read -r M ARG <<< "$ENTRY"
 if [ "$M" = R ]; then
 	SSH_STATUS=0
-	if ssh -TG "$ARG" | grep -qE "^remotecommand " || [ -z "$FSHF_REMOTE_CMD" ]; then
-		if ! ssh "$ARG"; then
+	if "$FSHF_SSH" -TG "$ARG" | grep -qE "^remotecommand " || [ -z "$FSHF_REMOTE_CMD" ]; then
+		if ! "$FSHF_SSH" "$ARG"; then
 			SSH_STATUS=1
 		fi
 	else
-		if ! ssh "$ARG" -t "$FSHF_REMOTE_CMD"; then
+		if ! "$FSHF_SSH" "$ARG" -t "$FSHF_REMOTE_CMD"; then
 			SSH_STATUS=1
 		fi
 	fi

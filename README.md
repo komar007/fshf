@@ -32,6 +32,10 @@ For NixOS / home-manager, the flake contains the nix package and nixpkgs overlay
 
 FSHF can be customized using environment variables.
 
+### `FSHF_SSH` (*string*)
+
+Set the program to use as the ssh client. Empty value defaults to `ssh`.
+
 ### `FSHF_REMOTE_CMD` (*string*)
 
 Set to non-empty string to execute its content on the remote side for all ssh connections that don't
