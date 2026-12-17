@@ -10,11 +10,11 @@ Fuzzy-choose from a list of available shells and SSH connections.
 
 ## Supported sources
 
-`fshf` currently supports the following sorces of sessions:
+`fshf` currently supports the following sources of sessions:
 
-* the current shell (via `$SHELL`),
-* the shells listed in `/etc/shells`,
-* the ssh connections in `~/.ssh/config` + files included using `Include <path>` directive.
+- the current shell (via `$SHELL`),
+- the shells listed in `/etc/shells`,
+- the ssh connections in `~/.ssh/config` + files included using `Include <path>` directive.
 
 ## Running
 
@@ -34,8 +34,8 @@ FSHF can be customized using environment variables.
 
 ### `FSHF_REMOTE_CMD` (*string*)
 
-Set to non-empty string to execute its content on the remote side for all ssh connections that
-don't have `RemoteCommand` defined in `.ssh/config`.
+Set to non-empty string to execute its content on the remote side for all ssh connections that don't
+have `RemoteCommand` defined in `.ssh/config`.
 
 ### `FSHF_PAUSE_AFTER_SSH_FAIL` (`1`/`0`)
 
@@ -47,7 +47,7 @@ The margin around the chooser's pane in the format of fzf's `--margin`.
 
 ### `FSHF_PADDING` (*integer*)
 
-The padding inside the chooser's pane as a number of lines in the vertical direction (multipled by
+The padding inside the chooser's pane as a number of lines in the vertical direction (multiplied by
 2 for the number of characters in the horizontal direction).
 
 ### `FSHF_BG` (*string*)
